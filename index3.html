@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=980">
+    <title>JavaScript ودورها في جعل المواقع الإلكترونية تفاعلية</title>
+    <style>
+        :root {
+            --page-bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --header-bg: #16324f;
+            --header-sub: #cbd5e1;
+            --text-main: #1e293b;
+            --heading-main: #16324f;
+            --heading-sub: #1e40af;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --soft-bg: #f8fafc;
+            --table-head: #e2e8f0;
+            --border: #cbd5e1;
+            --code-bg: #0f172a;
+            --code-text: #f8fafc;
+            --banner-bg: #ecfdf5;
+            --banner-border: #10b981;
+            --banner-text: #065f46;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            line-height: 1.9;
+            margin: 0;
+            min-width: 950px;
+            background-color: var(--page-bg);
+            color: var(--text-main);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        header {
+            background: var(--header-bg);
+            color: #ffffff;
+            text-align: center;
+            padding: 36px 20px;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        header h1 {
+            margin: 0 0 14px;
+            font-size: 30px;
+            line-height: 1.4;
+        }
+
+        header p {
+            margin: 6px 0;
+            color: var(--header-sub);
+        }
+
+        header strong {
+            color: #ffffff;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .color-picker-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            padding: 6px 12px;
+        }
+
+        .color-picker-wrap input[type="color"] {
+            width: 34px;
+            height: 28px;
+            padding: 0;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        button {
+            background-color: var(--accent);
+            color: #ffffff;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button.btn-secondary {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        button.btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .welcome-banner {
+            display: none;
+            max-width: 700px;
+            margin: 18px auto 0;
+            padding: 14px 18px;
+            border-radius: 8px;
+            background-color: var(--banner-bg);
+            border: 1px solid var(--banner-border);
+            color: var(--banner-text);
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .welcome-banner.show {
+            display: block;
+        }
+
+        main {
+            width: 950px;
+            margin: 26px auto;
+            padding: 0 18px;
+        }
+
+        section {
+            background: var(--card-bg);
+            margin-bottom: 22px;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: var(--heading-main);
+            border-right: 5px solid var(--accent);
+            padding-right: 12px;
+            font-size: 21px;
+        }
+
+        h3 {
+            color: var(--heading-sub);
+            font-size: 17px;
+            margin-top: 18px;
+        }
+
+        p {
+            margin: 0 0 12px;
+        }
+
+        ul {
+            padding-right: 22px;
+            margin: 8px 0 14px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            max-width: 720px;
+            margin: 18px auto;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            background-color: var(--soft-bg);
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: right;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--table-head);
+            color: var(--heading-main);
+            font-weight: bold;
+        }
+
+        a {
+            color: var(--heading-sub);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .code-example {
+            direction: ltr;
+            text-align: left;
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.65;
+            margin: 14px 0;
+        }
+
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            display: none;
+            z-index: 50;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+        }
+
+        .scroll-top-btn.show {
+            display: inline-block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--header-bg);
+            color: #ffffff;
+            margin-top: 32px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <header id="top">
+        <h1>JavaScript ودورها في جعل المواقع الإلكترونية تفاعلية</h1>
+        <p><strong>اسم الطالب:</strong> محمد حسام يحيى ناصف</p>
+        <p><strong>الرقم الجامعي:</strong> 2504358</p>
+        <p><strong>المادة:</strong> تطبيقات الإنترنت والمنصات الإلكترونية</p>
+        <div class="actions">
+            <button id="welcomeBtn" type="button">عرض رسالة الترحيب</button>
+            <div class="color-picker-wrap">
+                <button id="themeBtn" type="button" class="btn-secondary">اختر لون الخلفية</button>
+                <input id="bgColorPicker" type="color" value="#f1f5f9" aria-label="اختيار لون الخلفية">
+            </div>
+            <button id="toggleSectionBtn" type="button" class="btn-secondary">إخفاء المراجع والمصادر</button>
+        </div>
+        <div id="welcomeBanner" class="welcome-banner" role="status" aria-live="polite"></div>
+    </header>
+    <main>
+        <section>
+            <h2>1. مقدمة عن المواقع الإلكترونية التفاعلية</h2>
+            <p>شهدت شبكة الويب العالمية تطورًا هائلًا منذ نشأتها؛ حيث تحولت من مجرد صفحات مستندية ثابتة (Static Web Pages) تعرض نصوصًا وروابط جامدة لا تتغير إلا بتحديث الملفات مصدريًا، إلى مواقع ومنصات تفاعلية ديناميكية (Dynamic Interactive Websites) تقدم تجارب مستخدم غنية تشبه التطبيقات المكتوبة لسطح المكتب.</p>
+            <p>تتجلى أهمية التفاعلية في تمكين المستخدم من التواصل المباشر مع واجهة الموقع، مثل تعديل البيانات لحظيًا، واستلام إشعارات فورية، والتفاعل مع عناصر الصفحة دون الحاجة لإعادة تحميل الصفحة بالكامل (Page Reload). وقد أدى هذا التحول إلى تعزيز مشاركة المستخدمين وتحسين كفاءة المنصات الرقمية بشكل جذري.</p>
+        </section>
+        <section>
+            <h2>2. تعريف لغة JavaScript وأهميتها</h2>
+            <p>تُعرف لغة <strong>JavaScript (JS)</strong> بأنها لغة برمجة عالية المستوى (High-Level)، مفسرة (Interpreted)، وديناميكية تُستخدم بشكل أساسي في تطوير واجهات الويب برمجيًا من جانب العميل (Client-Side). تم تطويرها لأول مرة عام 1995 بواسطة بريندان إيك (Brendan Eich) في شركة Netscape، وأصبحت اليوم أحد الأعمدة الأساسية الثلاثة لبناء صفحات الويب.</p>
+            <p>تكمن أهمية JavaScript في قدرتها على التحكم في عناصر الصفحة وتحديد سلوكها استجابة للأحداث، بالإضافة إلى دعمها لمتصفحات الويب الحديثة، واحتوائها على منظومة برمجية ضخمة من المكتبات وأطر العمل مثل React وVue وAngular.</p>
+        </section>
+        <section>
+            <h2>3. العلاقة بين HTML وCSS وJavaScript</h2>
+            <p>تتكامل ثلاث تقنيات رئيسية لتشكيل البنية الكاملة لأي صفحة ويب حديثة، ويمكن تشبيه هذا التكامل بالبنية الهيكلية لجسد الإنسان:</p>
+            <table>
+                <tr>
+                    <th>HTML</th>
+                    <th>CSS</th>
+                    <th>JavaScript</th>
+                </tr>
+                <tr>
+                    <td>تمثل الهيكل العظمي والمحتوى الأساسي للصفحة، مثل العناوين والفقرات والأزرار والجداول.</td>
+                    <td>تمثل المظهر الخارجي والجماليات، مثل الألوان والخطوط والتنسيقات والتصميم والتوزيع الفراغي.</td>
+                    <td>تمثل الجهاز العصبي والحركة؛ حيث توفر المنطق والتفاعلية والحركة والاستجابة للأحداث.</td>
+                </tr>
+            </table>
+            <img src="javascript-before-after.png" alt="مقارنة توضح الفرق بين موقع ثابت وموقع تفاعلي باستخدام JavaScript">
+        </section>
+        <section>
+            <h2>4. كيفية استجابة المواقع لنقرات المستخدم والكتابة وإرسال النماذج</h2>
+            <p>تعتمد التفاعلية في JavaScript على مفهوم <strong>معالجة الأحداث (Event Handling)</strong> وعمود برمجيات الويب المسمى نموذج كائن المستند (Document Object Model - DOM). عند تفاعل المستخدم مع الواجهة، تصدر المتصفحات أحداثًا (Events) مثل click أو input أو submit. تقوم لغة JavaScript بالاستماع لهذه الأحداث عبر مستمعات الأحداث (Event Listeners)، ثم تنفذ دالة برمجية محددة لتحديث الصفحة فورًا.</p>
+        </section>
+        <section>
+            <h2>5. أمثلة عملية لاستخدامات JavaScript</h2>
+            <table>
+                <tr>
+                    <th>مجال التطبيق</th>
+                    <th>دور JavaScript والتفاعل المحقق</th>
+                </tr>
+                <tr>
+                    <td>مواقع التسوق الإلكتروني</td>
+                    <td>تحديث سلة المشتريات فوريًا، وتصفية المنتجات حسب السعر، وحساب إجمالي التكلفة دون إعادة تحميل الصفحة.</td>
+                </tr>
+                <tr>
+                    <td>منصات التعليم الإلكتروني</td>
+                    <td>تقديم الاختبارات التفاعلية، وتصحيح الإجابات لحظيًا، وإظهار مؤشرات تقدم الطالب في الدورة.</td>
+                </tr>
+                <tr>
+                    <td>نماذج تسجيل الدخول</td>
+                    <td>التحقق من صحة البريد الإلكتروني وكلمة المرور في الوقت الفعلي قبل إرسال البيانات إلى الخادم.</td>
+                </tr>
+            </table>
+        </section>
+        <section>
+            <h2>6. مثال برمجي بسيط للتفاعل مع زر وشرح الكود</h2>
+            <p>يوضح المثال التالي كيفية تغيير نص فقرة برمجيًا عند نقر المستخدم على زر:</p>
+            <div class="code-example">&lt;button id="btn"&gt;اضغط هنا&lt;/button&gt;
+&lt;p id="text"&gt;النص الأصلي قبل التفاعل&lt;/p&gt;
+&lt;script&gt;
+const button = document.getElementById('btn');
+const paragraph = document.getElementById('text');
+button.addEventListener('click', function() {
+    paragraph.textContent = 'تم تغيير النص بنجاح بفضل JavaScript!';
+    paragraph.style.color = 'green';
+});
+&lt;/script&gt;</div>
+            <p><strong>شرح الكود:</strong> تم الوصول إلى عناصر HTML باستخدام getElementById، ثم تمت إضافة مستمع للحدث addEventListener يتتبع حدث النقر click لتعديل محتوى النص ولونه فور وقوع الحدث.</p>
+            <img src="javascript-interaction.png" alt="مثال توضيحي لتفاعل المستخدم مع زر واستجابة الصفحة باستخدام JavaScript">
+        </section>
+        <section>
+            <h2>7. فوائد JavaScript وأهم التحديات</h2>
+            <h3>أولًا: الفوائد</h3>
+            <ul>
+                <li><strong>سرعة الاستجابة:</strong> تنفيذ البرمجيات على متصفح العميل يقلل الضغط على الخوادم ويزيد السرعة.</li>
+                <li><strong>تجربة مستخدم ممتازة:</strong> إنشاء واجهات سلسة وديناميكية تتفاعل بشكل لحظي.</li>
+                <li><strong>الشمولية والانتشار:</strong> تعمل على متصفحات وأنظمة متعددة دون الحاجة إلى تثبيت بيئات تشغيل إضافية.</li>
+            </ul>
+            <h3>ثانيًا: التحديات المتعلقة بالأداء والأمان</h3>
+            <ul>
+                <li><strong>الأمان (Security):</strong> نظرًا لتنفيذ الكود على جهاز العميل، فقد تكون المواقع عرضة لثغرات مثل البرمجة العابرة للمواقع (Cross-Site Scripting - XSS) إذا لم تُعالج المدخلات بدقة.</li>
+                <li><strong>الأداء (Performance):</strong> كتابة أكواد غير محسّنة أو معقدة قد تؤدي إلى بطء استجابة المتصفح واستهلاك الذاكرة.</li>
+                <li><strong>تعطيل السكربت:</strong> إمكانية تعطيل تشغيل JavaScript من قبل المستخدم عبر إعدادات المتصفح.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>8. خاتمة البحث</h2>
+            <p>تعد لغة JavaScript العمود الفقري لتطوير الويب الحديث، فلولاها لظلت شبكة الإنترنت عبارة عن صفحات نصوص ثابتة تفتقر إلى الحيوية. لقد مكنت هذه اللغة المطورين من بناء تطبيقات ويب معقدة وتفاعلية توفر تجربة سلسة للمستخدمين. ومع استمرار تطور معايير ECMAScript وتعدد استخداماتها، تظل JavaScript خيارًا رئيسيًا لا غنى عنه في مستقبل تقنيات الويب.</p>
+        </section>
+        <section id="referencesSection">
+            <h2>9. المراجع والمصادر</h2>
+            <ul>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" target="_blank">MDN Web Docs - JavaScript Guide</a></li>
+                <li><a href="https://www.w3schools.com/js/" target="_blank">W3Schools - JavaScript Tutorial</a></li>
+                <li>Flanagan, D. (2020). <strong>JavaScript: The Definitive Guide</strong> (7th ed.). O'Reilly Media.</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>تطبيقات الإنترنت والمنصات الإلكترونية</p>
+    </footer>
+    <button id="scrollTopBtn" type="button" class="scroll-top-btn">العودة للأعلى</button>
+    <script>
+        (function () {
+            const welcomeBtn = document.getElementById("welcomeBtn");
+            const welcomeBanner = document.getElementById("welcomeBanner");
+            const themeBtn = document.getElementById("themeBtn");
+            const bgColorPicker = document.getElementById("bgColorPicker");
+            const toggleSectionBtn = document.getElementById("toggleSectionBtn");
+            const referencesSection = document.getElementById("referencesSection");
+            const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+            let isWelcomeVisible = false;
+            let isReferencesHidden = false;
+
+            function applyBackgroundColor(color) {
+                document.documentElement.style.setProperty("--page-bg", color);
+                document.body.style.backgroundColor = color;
+            }
+
+            if (welcomeBtn && welcomeBanner) {
+                welcomeBtn.addEventListener("click", function () {
+                    isWelcomeVisible = !isWelcomeVisible;
+                    if (isWelcomeVisible) {
+                        welcomeBanner.textContent = "أهلًا بك في صفحة البحث حول JavaScript ودورها في جعل المواقع الإلكترونية تفاعلية.";
+                        welcomeBanner.classList.add("show");
+                        welcomeBtn.textContent = "إخفاء رسالة الترحيب";
+                    } else {
+                        welcomeBanner.classList.remove("show");
+                        welcomeBtn.textContent = "عرض رسالة الترحيب";
+                    }
+                });
+            }
+
+            if (themeBtn && bgColorPicker) {
+                themeBtn.addEventListener("click", function () {
+                    bgColorPicker.click();
+                });
+
+                bgColorPicker.addEventListener("input", function () {
+                    applyBackgroundColor(bgColorPicker.value);
+                });
+
+                bgColorPicker.addEventListener("change", function () {
+                    applyBackgroundColor(bgColorPicker.value);
+                });
+            }
+
+            if (toggleSectionBtn && referencesSection) {
+                toggleSectionBtn.addEventListener("click", function () {
+                    isReferencesHidden = !isReferencesHidden;
+                    if (isReferencesHidden) {
+                        referencesSection.style.display = "none";
+                        toggleSectionBtn.textContent = "إظهار المراجع والمصادر";
+                    } else {
+                        referencesSection.style.display = "block";
+                        toggleSectionBtn.textContent = "إخفاء المراجع والمصادر";
+                        referencesSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                });
+            }
+
+            if (scrollTopBtn) {
+                window.addEventListener("scroll", function () {
+                    if (window.scrollY > 350) {
+                        scrollTopBtn.classList.add("show");
+                    } else {
+                        scrollTopBtn.classList.remove("show");
+                    }
+                });
+
+                scrollTopBtn.addEventListener("click", function () {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
